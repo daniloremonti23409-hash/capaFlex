@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capaflex - Catálogo de Produtos</title>
+    <link rel="stylesheet" href="vitrine.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">♿ Capaflex</div>
+        <div class="search-bar">
+            <input type="text" placeholder="Buscar modelos...">
+        </div>
+        <div class="user-actions">
+            <span id="user-name">Olá, Bem-vindo!</span>
+            <button class="btn-cart">🛒 Carrinho</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <p class="hero-subtitle">☂️ Tecnologia + Conforto</p>
+            <h1>Cadeiras de Rodas com Guarda-Chuva Integrado</h1>
+            <p>Proteção automática contra chuva e sol, com controle inteligente via aplicativo e bateria de longa duração.</p>
+            <div class="hero-tags">
+                <span>⚡ Elétrica</span>
+                <span>📱 Conectada</span>
+                <span>🛡️ Garantia 3 anos</span>
+            </div>
+        </section>
+
+        <nav class="categories-bar">
+            <button class="filter-btn active">Todos</button>
+            <button class="filter-btn">Elétrica Premium</button>
+            <button class="filter-btn">Standard</button>
+            <button class="filter-btn">Pediátrica</button>
+        </nav>
+
+        <section class="catalog">
+            <p class="results-count">Buscando produtos...</p>
+            <div class="product-grid" id="product-grid">
+                </div>
+        </section>
+    </main>
+
+    <script src="vitrine.js"></script>
+
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2>🛒 Carrinho</h2>
+            <button class="close-cart" onclick="fecharCarrinho()">✕</button>
+        </div>
+        
+        <div class="cart-items" id="cart-items">
+            <div class="empty-cart">
+                <p>Seu carrinho está vazio</p>
+            </div>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <span>Subtotal</span>
+                <span id="cart-subtotal">R$ 0,00</span>
+            </div>
+            <div class="cart-summary">
+                <span>Frete</span>
+                <span style="color: #10b981;">Grátis</span>
+            </div>
+            <div class="cart-summary total">
+                <span>Total</span>
+                <span id="cart-total">R$ 0,00</span>
+            </div>
+            <button class="btn-checkout" onclick="finalizarCompra()">✔️ Finalizar Compra</button>
+        </div>
+    </div>
+
+    <div id="cart-overlay" class="cart-overlay" onclick="fecharCarrinho()"></div>
+</body>
+</html>
