@@ -1,0 +1,247 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #03050a;
+    color: #f8fafc;
+    overflow-x: hidden;
+}
+
+.material-symbols-outlined {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Estrutura Principal do Painel */
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Menu Lateral (Sidebar) */
+.sidebar {
+    width: 280px;
+    background-color: #050b14;
+    border-right: 1px solid #1e3a8a;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 20px;
+    position: fixed;
+    height: 100vh;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+    color: #f8fafc;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #0f172a;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #94a3b8;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s;
+}
+
+.menu a:hover, .menu a.active {
+    background-color: #0f172a;
+    color: #38bdf8;
+    border-left: 3px solid #38bdf8;
+}
+
+.btn-logout {
+    background: transparent;
+    color: #ef4444;
+    border: 1px solid #ef4444;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: 0.3s;
+}
+
+.btn-logout:hover {
+    background: #ef4444;
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+}
+
+/* Área Principal (Conteúdo) */
+.main-content {
+    flex: 1;
+    margin-left: 280px; /* Compensa a largura da sidebar fixa */
+    padding: 30px 40px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.topbar h2 {
+    font-size: 28px;
+    color: #ffffff;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #0f172a;
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid #1e3a8a;
+    color: #38bdf8;
+    font-weight: 600;
+}
+
+/* Cartões de Estatísticas */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background: #050b14;
+    border: 1px solid #1e3a8a;
+    border-radius: 12px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    background: rgba(56, 189, 248, 0.1);
+    color: #38bdf8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+}
+
+.stat-icon.pending {
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.1);
+}
+
+.stat-card h3 {
+    font-size: 14px;
+    color: #94a3b8;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-card p {
+    font-size: 24px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+/* Tabela de Pedidos */
+.recent-orders {
+    background: #050b14;
+    border: 1px solid #1e3a8a;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.recent-orders h3 {
+    margin-bottom: 20px;
+    color: #f8fafc;
+    font-size: 18px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th {
+    text-align: left;
+    padding: 15px;
+    color: #94a3b8;
+    border-bottom: 2px solid #0f172a;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.admin-table td {
+    padding: 15px;
+    border-bottom: 1px solid #0f172a;
+    color: #cbd5e1;
+    font-size: 15px;
+}
+
+.admin-table tr:hover td {
+    background-color: rgba(30, 58, 138, 0.2);
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.status-pendente { background: rgba(251, 191, 36, 0.1); color: #fbbf24; border: 1px solid #fbbf24; }
+.status-pago { background: rgba(16, 185, 129, 0.1); color: #10b981; border: 1px solid #10b981; }
+
+.btn-action {
+    background: #1e3a8a;
+    color: #ffffff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-action:hover {
+    background: #38bdf8;
+    color: #000;
+}

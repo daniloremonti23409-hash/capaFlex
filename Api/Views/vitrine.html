@@ -4,29 +4,53 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Capaflex - Catálogo de Produtos</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
     <link rel="stylesheet" href="vitrine.css">
 </head>
 <body>
     <header class="navbar">
-        <div class="logo">♿ Capaflex</div>
+        <div class="logo">
+            <span class="material-symbols-outlined" style="color: #38bdf8; margin-right: 8px;">accessible</span> Capaflex
+        </div>
         <div class="search-bar">
             <input type="text" placeholder="Buscar modelos...">
         </div>
         <div class="user-actions">
-            <span id="user-name">Olá, Bem-vindo!</span>
-            <button class="btn-cart">🛒 Carrinho</button>
+            <button id="btn-login-vitrine" class="btn-cart" onclick="window.location.href='index.html'" style="display: none;">
+                <span class="material-symbols-outlined" style="vertical-align: middle; font-size: 18px; margin-right: 5px;">login</span> Entrar / Cadastrar
+            </button>
+
+            <span id="user-name" style="display: none; font-weight: 600; color: #cbd5e1;"></span>
+            
+            <button id="btn-meus-pedidos" class="btn-pedidos" onclick="window.location.href='meusPedidos.html'" style="display: none;">
+                <span class="material-symbols-outlined" style="vertical-align: middle; font-size: 18px; margin-right: 5px;">package_2</span> Meus Pedidos
+            </button>
+
+            <button id="btn-admin" class="btn-admin" onclick="window.location.href='admin.html'" style="display: none;">
+                <span class="material-symbols-outlined" style="vertical-align: middle; font-size: 18px; margin-right: 5px;">admin_panel_settings</span> Painel Admin
+            </button>
+
+            <button id="btn-logout" class="btn-logout-icon" onclick="deslogarUsuario()" style="display: none;" title="Sair da Conta">
+                <span class="material-symbols-outlined">logout</span>
+            </button>
+
+            <button class="btn-cart" onclick="abrirCarrinho()">
+                <span class="material-symbols-outlined" style="vertical-align: middle; font-size: 18px; margin-right: 5px;">shopping_cart</span> Carrinho
+            </button>
         </div>
     </header>
 
     <main>
         <section class="hero-section">
-            <p class="hero-subtitle">☂️ Tecnologia + Conforto</p>
+            <p class="hero-subtitle">
+                <span class="material-symbols-outlined" style="vertical-align: middle; font-size: 16px; margin-right: 5px;">umbrella</span> Tecnologia + Conforto
+            </p>
             <h1>Cadeiras de Rodas com Guarda-Chuva Integrado</h1>
             <p>Proteção automática contra chuva e sol, com controle inteligente via aplicativo e bateria de longa duração.</p>
             <div class="hero-tags">
-                <span>⚡ Elétrica</span>
-                <span>📱 Conectada</span>
-                <span>🛡️ Garantia 3 anos</span>
+                <span><span class="material-symbols-outlined" style="vertical-align: middle; font-size: 16px; margin-right: 5px;">bolt</span> Elétrica</span>
+                <span><span class="material-symbols-outlined" style="vertical-align: middle; font-size: 16px; margin-right: 5px;">smartphone</span> Conectada</span>
+                <span><span class="material-symbols-outlined" style="vertical-align: middle; font-size: 16px; margin-right: 5px;">verified_user</span> Garantia 3 anos</span>
             </div>
         </section>
 
@@ -44,11 +68,11 @@
         </section>
     </main>
 
-    <script src="vitrine.js"></script>
+    <script src="vitrine.js?v=4"></script>
 
     <div id="cart-sidebar" class="cart-sidebar">
         <div class="cart-header">
-            <h2>🛒 Carrinho</h2>
+            <h2><span class="material-symbols-outlined" style="vertical-align: middle; margin-right: 8px;">shopping_bag</span> Carrinho</h2>
             <button class="close-cart" onclick="fecharCarrinho()">✕</button>
         </div>
         
@@ -71,7 +95,9 @@
                 <span>Total</span>
                 <span id="cart-total">R$ 0,00</span>
             </div>
-            <button class="btn-checkout" onclick="finalizarCompra()">✔️ Finalizar Compra</button>
+            <button class="btn-checkout" onclick="finalizarCompra()">
+                <span class="material-symbols-outlined" style="vertical-align: middle; margin-right: 5px;">check_circle</span> Finalizar Compra
+            </button>
         </div>
     </div>
 

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capaflex - Meus Pedidos</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="meus_pedidos.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <span class="material-symbols-outlined" style="color: #38bdf8; margin-right: 8px;">accessible</span> Capaflex
+        </div>
+        <button class="btn-voltar" onclick="window.location.href='vitrine.html'">
+            <span class="material-symbols-outlined" style="vertical-align: middle; margin-right: 5px;">arrow_back</span> Voltar para a Loja
+        </button>
+    </header>
+
+    <main class="container">
+        <div class="header-pedidos">
+            <h2><span class="material-symbols-outlined" style="vertical-align: bottom; font-size: 28px; color: #38bdf8;">package_2</span> Histórico de Compras</h2>
+            <p>Acompanhe o status das suas cadeiras inteligentes.</p>
+        </div>
+
+        <div id="lista-pedidos" class="grid-pedidos">
+            <p style="color: #64748b; text-align: center; width: 100%;">Carregando seus pedidos...</p>
+        </div>
+    </main>
+
+    <script src="meus_pedidos.js"></script>
+</body>
+</html>

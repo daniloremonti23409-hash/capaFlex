@@ -20,7 +20,7 @@ function switchTab(tabName) {
 // Função para exibir mensagens na tela
 function mostrarAlerta(mensagem, tipo) {
     const alerta = document.getElementById('mensagem-alerta');
-    alerta.textContent = mensagem;
+    alerta.textContent = message = mensagem;
     alerta.className = `alerta ${tipo}`; // 'sucesso' ou 'erro'
 }
 
@@ -33,7 +33,7 @@ document.getElementById('form-cadastro').addEventListener('submit', async functi
     e.preventDefault(); // Evita que a página recarregue
 
     const dados = {
-        nome_completo: document.getElementById('cad-nome').value,
+        nome: document.getElementById('cad-nome').value, // CORRIGIDO: mudado de nome_completo para nome
         email: document.getElementById('cad-email').value,
         telefone: document.getElementById('cad-telefone').value,
         senha: document.getElementById('cad-senha').value,
@@ -81,7 +81,8 @@ document.getElementById('form-login').addEventListener('submit', async function(
 
         if (response.ok) {
             mostrarAlerta(`Bem-vindo(a), ${resultado.dados.nome}! Redirecionando...`, 'sucesso');
-            
+        
+            localStorage.setItem('capaflex_user_id', resultado.dados.id);
             // Redireciona para a tela principal da loja após 1,5 segundos
             setTimeout(() => {
                 window.location.href = 'vitrine.html';
@@ -92,6 +93,6 @@ document.getElementById('form-login').addEventListener('submit', async function(
         }
     } catch (erro) {
         mostrarAlerta("Erro de conexão com o servidor.", 'erro');
-        console.error(erro); // Adicionei este log para facilitar o debug no futuro
+        console.error(erro); 
     }
 });

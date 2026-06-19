@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capaflex - Pagamento Seguro</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <span class="material-symbols-outlined" style="color: #0284c7; margin-right: 8px;">accessible</span> Capaflex Checkout
+        </div>
+        <button class="btn-voltar" onclick="window.location.href='vitrine.html'">Voltar para a Loja</button>
+    </header>
+
+    <main class="checkout-container">
+        <div class="checkout-form">
+            <h2>Endereço de Entrega</h2>
+            <div class="form-group">
+                <input type="text" placeholder="CEP" class="input-meio">
+                <input type="text" placeholder="Endereço completo (Rua, Av.)">
+                <div style="display: flex; gap: 15px;">
+                    <input type="text" placeholder="Número" style="width: 30%;">
+                    <input type="text" placeholder="Complemento" style="width: 70%;">
+                </div>
+            </div>
+
+            <h2 style="margin-top: 40px;">Método de Pagamento</h2>
+            
+            <div class="payment-methods">
+                <div class="payment-option active" id="btn-opt-cartao" onclick="mudarPagamento('cartao')">
+                    <span class="material-symbols-outlined">credit_card</span> Cartão de Crédito
+                </div>
+                <div class="payment-option" id="btn-opt-pix" onclick="mudarPagamento('pix')">
+                    <span class="material-symbols-outlined">pix</span> PIX
+                </div>
+            </div>
+
+            <div id="bloco-cartao" class="form-group">
+                <input type="text" placeholder="Número do Cartão" maxlength="19">
+                <input type="text" placeholder="Nome impresso no Cartão">
+                <div style="display: flex; gap: 15px;">
+                    <input type="text" placeholder="Validade (MM/AA)" style="width: 50%;">
+                    <input type="text" placeholder="CVV" style="width: 50%;" maxlength="4">
+                </div>
+            </div>
+
+            <div id="bloco-pix" class="pix-area" style="display: none;">
+                <div class="pix-qr">
+                    <span class="material-symbols-outlined" style="font-size: 100px; color: #cbd5e1;">qr_code_2</span>
+                </div>
+                <p style="color: #64748b; font-size: 14px; margin-bottom: 15px;">Abra o app do seu banco e escaneie o código ou copie a chave abaixo.</p>
+                <button class="btn-copia-cola" onclick="copiarPix(event)"><span class="material-symbols-outlined" style="font-size: 16px; vertical-align: middle;">content_copy</span> Copiar Chave PIX</button>
+            </div>
+            
+            <button id="btn-pagar" class="btn-submit" onclick="processarPagamento()">
+                <span class="material-symbols-outlined" id="icone-btn">lock</span> 
+                <span id="texto-btn">Confirmar e Pagar no Cartão</span>
+            </button>
+        </div>
+
+        <div class="checkout-summary">
+            <h2>Resumo do Pedido</h2>
+            <div id="resumo-itens" class="resumo-itens">
+                </div>
+            <div class="resumo-linha">
+                <span>Subtotal</span>
+                <span id="resumo-subtotal">R$ 0,00</span>
+            </div>
+            <div class="resumo-linha">
+                <span>Frete Expresso</span>
+                <span style="color: #10b981;">Grátis</span>
+            </div>
+            <div class="resumo-total">
+                <span>Total a Pagar</span>
+                <span id="resumo-total">R$ 0,00</span>
+            </div>
+        </div>
+    </main>
+
+    <script src="checkout.js"></script>
+</body>
+</html>

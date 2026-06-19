@@ -5,7 +5,7 @@ class Usuario {
     private $tabela = "usuarios";
 
     public $id;
-    public $nome_completo;
+    public $nome;
     public $email;
     public $telefone;
     public $senha;
@@ -19,16 +19,16 @@ class Usuario {
             return false; 
         }
 
-        $query = "INSERT INTO " . $this->tabela . " SET nome_completo=:nome, email=:email, telefone=:telefone, senha_hash=:senha";
+        $query = "INSERT INTO " . $this->tabela . " SET nome=:nome, email=:email, telefone=:telefone, senha_hash=:senha";
         $stmt = $this->conn->prepare($query);
 
-        $this->nome_completo = htmlspecialchars(strip_tags($this->nome_completo));
+        $this->nome = htmlspecialchars(strip_tags($this->nome));
         $this->email = htmlspecialchars(strip_tags($this->email));
         $this->telefone = htmlspecialchars(strip_tags($this->telefone));
 
         $senha_criptografada = password_hash($this->senha, PASSWORD_BCRYPT);
 
-        $stmt->bindParam(":nome", $this->nome_completo);
+        $stmt->bindParam(":nome", $this->nome);
         $stmt->bindParam(":email", $this->email);
         $stmt->bindParam(":telefone", $this->telefone);
         $stmt->bindParam(":senha", $senha_criptografada);
@@ -40,7 +40,7 @@ class Usuario {
     }
 
     public function login() {
-        $query = "SELECT id, nome_completo, senha_hash FROM " . $this->tabela . " WHERE email = :email LIMIT 0,1";
+        $query = "SELECT id, nome, senha_hash FROM " . $this->tabela . " WHERE email = :email LIMIT 0,1";
         $stmt = $this->conn->prepare($query);
 
         $this->email = htmlspecialchars(strip_tags($this->email));
@@ -52,7 +52,7 @@ class Usuario {
             
             if(password_verify($this->senha, $row['senha_hash'])) {
                 $this->id = $row['id'];
-                $this->nome_completo = $row['nome_completo'];
+                $this->nome = $row['nome'];
                 return true; 
             }
         }

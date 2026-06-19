@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capaflex - Finalizar Compra</title>
+    <link rel="stylesheet" href="carrinho.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">♿ Capaflex</div>
+        <a href="vitrine.html" class="back-link">< Voltar para a loja</a>
+    </header>
+
+    <main class="checkout-container">
+        <section class="order-summary">
+            <h2>Resumo do Pedido</h2>
+            <div id="checkout-items" class="checkout-items-list">
+                </div>
+            
+            <div class="totals-box">
+                <div class="total-line">
+                    <span>Subtotal</span>
+                    <span id="resumo-subtotal">R$ 0,00</span>
+                </div>
+                <div class="total-line">
+                    <span>Frete (Expresso)</span>
+                    <span class="highlight">Grátis</span>
+                </div>
+                <div class="total-line grand-total">
+                    <span>Total a Pagar</span>
+                    <span id="resumo-total">R$ 0,00</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="checkout-form-section">
+            <h2>Dados de Entrega</h2>
+            <form id="form-checkout">
+                <div class="input-group">
+                    <label>CEP</label>
+                    <input type="text" id="cep" placeholder="00000-000" required>
+                </div>
+                
+                <div class="input-group">
+                    <label>Endereço Completo</label>
+                    <input type="text" id="endereco" placeholder="Rua, Número, Bairro" required>
+                </div>
+
+                <h2 style="margin-top: 30px;">Pagamento</h2>
+                <div class="payment-methods">
+                    <label class="payment-option">
+                        <input type="radio" name="pagamento" value="pix" checked>
+                        <span>Pix (Aprovação Imediata)</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="pagamento" value="cartao">
+                        <span>Cartão de Crédito (Até 12x)</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-checkout-final">Confirmar Pedido ></button>
+            </form>
+        </section>
+    </main>
+
+    <script src="carrinho.js"></script>
+</body>
+</html>

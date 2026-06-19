@@ -13,7 +13,7 @@ class AuthController {
     }
 
     public function cadastrar($dados) {
-        if (!empty($dados->nome_completo) && !empty($dados->email) && !empty($dados->senha) && !empty($dados->confirmar_senha)) {
+        if (!empty($dados->nome) && !empty($dados->email) && !empty($dados->senha) && !empty($dados->confirmar_senha)) {
             
             if ($dados->senha !== $dados->confirmar_senha) {
                 http_response_code(400);
@@ -21,7 +21,7 @@ class AuthController {
                 return;
             }
 
-            $this->usuario->nome_completo = $dados->nome_completo;
+            $this->usuario->nome = $dados->nome;
             $this->usuario->email = $dados->email;
             $this->usuario->telefone = $dados->telefone ?? null;
             $this->usuario->senha = $dados->senha;
@@ -52,7 +52,7 @@ class AuthController {
                     "mensagem" => "Login realizado com sucesso!",
                     "dados" => [
                         "id" => $this->usuario->id,
-                        "nome" => $this->usuario->nome_completo
+                        "nome" => $this->usuario->nome
                     ]
                 ]);
             } else {
