@@ -31,16 +31,22 @@ switch ($url) {
         }
         break;
 
+    // --- ROTA BIFURCADA (Única e unificada) ---
     case 'produtos':
         if ($_SERVER['REQUEST_METHOD'] === 'GET') {
             $produtoController->listar();
+        } elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $produtoController->salvarProduto();
+        } elseif ($_SERVER['REQUEST_METHOD'] === 'DELETE') {
+            // Nova rota para capturar a exclusão
+            $id = $_GET['id'] ?? null;
+            $produtoController->deletar($id);
         } else {
             http_response_code(405);
-            echo json_encode(["mensagem" => "Método não permitido. Utilize GET."]);
+            echo json_encode(["mensagem" => "Método não permitido para esta rota."]);
         }
         break;
 
-    // --- CHECKOUT ALINHADO COM A SUA FUNÇÃO 'finalizar' ---
     case 'finalizar_pedido':
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pedidoController->finalizar($dados);
@@ -119,6 +125,7 @@ switch ($url) {
         }
         break;
 
+    // --- DEFAULT: Sempre a última instrução do switch ---
     default:
         http_response_code(404);
         echo json_encode(["mensagem" => "Rota não encontrada na API da Capaflex."]);

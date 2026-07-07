@@ -3,62 +3,201 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Capaflex - Acesso</title>
-    <link rel="stylesheet" href="style.css">
+    <title>CapaFlex - Tecnologia e Mobilidade</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="landing.css">
 </head>
 <body>
 
-    <div class="auth-container">
-        <div class="brand">
-            <div class="logo-icon">♿</div>
-            <h1>Capaflex</h1>
+    <!-- CURSOR PERSONALIZADO -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- MENU DE NAVEGAÇÃO -->
+    <nav>
+        <a href="#" class="nav-logo">
+            <div class="logo-icon"><span class="material-symbols-outlined" style="font-size: 20px;">accessible_forward</span></div>
+            Capa<span>Flex</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#manifesto">Manifesto</a></li>
+            <li><a href="#tecnologia">Tecnologia</a></li>
+            <li><a href="#diferencial">Vantagens</a></li>
+            <li><a href="vitrine.html" class="nav-cta">Acessar Loja</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-img-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-content">
+            <div class="hero-tag">
+                <div class="hero-tag-dot"></div>
+                Mobilidade · Conforto · Autonomia · Proteção
+            </div>
+            <h1>Sua liberdade<br>não depende do <em>clima.</em></h1>
+            <p class="hero-sub">A primeira cadeira de rodas inteligente com guarda-chuva retrátil integrado. Controle tudo pelo aplicativo, proteja-se do sol e da chuva, e recupere a sua total independência climática.</p>
+            <div class="hero-actions">
+                <a href="vitrine.html" class="btn-primary">Ver Modelos Disponíveis →</a>
+                <a href="#manifesto" class="btn-ghost">Como Funciona?</a>
+            </div>
+            <div class="hero-stats">
+                <div>
+                    <div class="stat-n">40<span>km</span></div>
+                    <div class="stat-l">de autonomia elétrica</div>
+                </div>
+                <div>
+                    <div class="stat-n">100<span>%</span></div>
+                    <div class="stat-l">proteção UV e chuva</div>
+                </div>
+                <div>
+                    <div class="stat-n">3<span>anos</span></div>
+                    <div class="stat-l">de garantia total</div>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <div class="tab-container">
-            <button class="tab active" onclick="switchTab('login')">Entrar</button>
-            <button class="tab" onclick="switchTab('cadastro')">Criar conta</button>
+    <!-- MANIFESTO -->
+    <section class="manifesto" id="manifesto">
+        <div class="manifesto-inner">
+            <div class="reveal">
+                <div class="manifesto-label">// O Nosso Propósito</div>
+                <h2 class="manifesto-title">Mais que mobilidade.<br>Independência.</h2>
+            </div>
+            <div class="manifesto-lines reveal">
+                <div class="m-line"><strong>Uma chuva inesperada não deve ser um obstáculo</strong> — criamos tecnologia para que você nunca precise cancelar seus planos.</div>
+                <div class="m-line"><strong>Acessibilidade aliada ao design premium</strong> — porque conforto, elegância e funcionalidade devem andar sempre juntos.</div>
+                <div class="m-line"><strong>Inovação que antecipa necessidades</strong> — sensores climáticos e motores de alta precisão a um toque de distância.</div>
+                <div class="m-line">Redefinimos o conceito da cadeira de rodas. <strong>Damos forma ao que realmente importa: a sua autonomia.</strong></div>
+            </div>
         </div>
+    </section>
 
-        <div id="mensagem-alerta" class="alerta oculta"></div>
+    <!-- TECNOLOGIA / SERVIÇOS -->
+    <section class="services" id="tecnologia">
+        <div class="section-header reveal">
+            <div class="section-label">// Nossas Funcionalidades</div>
+            <h2 class="section-title">Engenharia avançada.<br>Pensada para você.</h2>
+        </div>
+        <div class="services-grid reveal">
+            <div class="service-card">
+                <div class="service-icon"><span class="material-symbols-outlined">umbrella</span></div>
+                <h3>Guarda-Chuva Retrátil</h3>
+                <p>Acionamento automático em segundos. Proteção imediata contra chuva e sol sem precisar de ajuda externa.</p>
+                <div class="service-tags">
+                    <span class="tag">Retrátil Automático</span>
+                    <span class="tag">Tecido Impermeável</span>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><span class="material-symbols-outlined">battery_charging_full</span></div>
+                <h3>Bateria de Alta Performance</h3>
+                <p>Células de lítio de última geração garantindo até 40km de autonomia. Sistema removível para carregamento fácil.</p>
+                <div class="service-tags">
+                    <span class="tag">Bateria Removível</span>
+                    <span class="tag">Recarga Rápida</span>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><span class="material-symbols-outlined">smartphone</span></div>
+                <h3>Controle via Aplicativo</h3>
+                <p>Abra ou feche a cobertura, verifique a bateria, monitore o GPS e personalize comandos diretamente do seu celular.</p>
+                <div class="service-tags">
+                    <span class="tag">App iOS & Android</span>
+                    <span class="tag">Bluetooth 5.0</span>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><span class="material-symbols-outlined">sunny</span></div>
+                <h3>Proteção Térmica e UV</h3>
+                <p>A cobertura bloqueia 98% dos raios solares nocivos, reduzindo a temperatura interna nos dias mais quentes.</p>
+                <div class="service-tags">
+                    <span class="tag">Filtro UV50+</span>
+                    <span class="tag">Isolamento Térmico</span>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><span class="material-symbols-outlined">electric_car</span></div>
+                <h3>Motores Silenciosos</h3>
+                <p>Movimentação suave e precisa, adaptando-se a calçadas irregulares ou pisos internos sem ruídos incômodos.</p>
+                <div class="service-tags">
+                    <span class="tag">Motor Duplo</span>
+                    <span class="tag">Suspensão Ativa</span>
+                </div>
+            </div>
+            <div class="service-card special">
+                <div class="service-icon"><span class="material-symbols-outlined">verified</span></div>
+                <h3>Tudo integrado</h3>
+                <p>Não são acessórios avulsos. O sistema inteiro foi desenhado do zero para trabalhar em perfeita sincronia estrutural.</p>
+                <div class="service-tags">
+                    <span class="tag">Garantia de 3 anos inclusa</span>
+                </div>
+            </div>
+        </div>
+    </section>
 
-        <form id="form-login" class="form-content active">
-            <h2>Bem-vindo de volta</h2>
-            <p>Entre com suas credenciais para acessar a loja.</p>
+    <!-- DIFERENCIAL -->
+    <section class="diferencial" id="diferencial">
+        <div class="diferencial-inner">
+            <div class="dif-visual reveal">
+                <!-- Coloque aqui uma imagem premium de uma cadeira -->
+                <div class="dif-visual-img" style="background-image: url('img/capaflex-hero.png');"></div>
+                <div class="dif-visual-overlay"></div>
+                <div class="dif-badge" style="padding: 18px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px;">
+                    <div class="dif-badge-label">Modelo em Destaque</div>
+                    <img src="img\Cadeira_de_Rodas_Standart.png" alt="Cadeira CapaFlex" style="width: 230x; height: auto; border-radius: 6px; object-fit: cover; box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
+                </div>
+            </div>
+            <div class="dif-content reveal">
+                <div class="line-deco"></div>
+                <h2>Por que escolher a<br><span>CapaFlex?</span></h2>
+                <p>Porque a chuva não pode parar o seu dia e o sol não deve limitar o seu conforto. Criamos soluções definitivas para a mobilidade urbana.</p>
+                <div class="dif-list">
+                    <div class="dif-item"><div class="dif-check"></div>Estrutura levíssima em liga aeroespacial</div>
+                    <div class="dif-item"><div class="dif-check"></div>Desing moderno, dobrável e fácil de transportar</div>
+                    <div class="dif-item"><div class="dif-check"></div>Suporte técnico vitalício e peças de reposição</div>
+                    <div class="dif-item"><div class="dif-check"></div>Opções Pediátricas, Standard e Premium</div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-            <label for="login-email">E-mail</label>
-            <input type="email" id="login-email" placeholder="seu@email.com" required>
+    <!-- CTA -->
+    <section class="cta-section" id="contato">
+        <div class="cta-bg"></div>
+        <h2 class="reveal">Pronto para explorar<br><em>sem limites?</em></h2>
+        <p class="reveal">Acesse nossa loja oficial, compare os modelos e descubra a cadeira perfeita para transformar a sua rotina.</p>
+        <a href="vitrine.html" class="btn-primary reveal">Acessar a Vitrine Completa →</a>
+    </section>
 
-            <label for="login-senha">Senha</label>
-            <input type="password" id="login-senha" placeholder="••••••••" required>
-            
-            <a href="#" class="forgot-password">Esqueci minha senha</a>
+    <!-- WhatsApp Flutuante -->
+    <a href="https://wa.me/5511999999999" class="whatsapp-float" target="_blank" aria-label="Fale conosco no WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+            <path fill="white" d="M16 .396C7.164.396 0 7.56 0 16.396c0 2.885.753 5.593 2.07 7.948L0 32l7.84-2.05a15.93 15.93 0 0 0 8.16 2.24c8.836 0 16-7.164 16-16S24.836.396 16 .396zm0 29.24c-2.49 0-4.85-.65-6.91-1.87l-.49-.29-4.65 1.22 1.24-4.53-.32-.52a13.56 13.56 0 0 1-2.1-7.24c0-7.52 6.12-13.64 13.64-13.64s13.64 6.12 13.64 13.64-6.12 13.64-13.64 13.64zm7.53-10.21c-.41-.2-2.42-1.19-2.8-1.33-.38-.14-.66-.2-.94.2-.28.41-1.08 1.33-1.33 1.6-.24.27-.49.31-.9.1-.41-.2-1.72-.63-3.27-2-1.2-1.07-2-2.39-2.24-2.8-.23-.41-.02-.63.18-.83.18-.18.41-.49.61-.73.2-.24.27-.41.41-.68.14-.27.07-.51-.03-.73-.1-.2-.94-2.27-1.29-3.1-.34-.82-.68-.71-.94-.72h-.8c-.27 0-.73.1-1.12.51-.38.41-1.47 1.44-1.47 3.5 0 2.06 1.51 4.06 1.72 4.34.2.27 2.98 4.56 7.22 6.4 1.01.43 1.8.69 2.41.88 1.01.32 1.93.27 2.66.16.81-.12 2.42-.99 2.76-1.95.34-.96.34-1.78.24-1.95-.1-.17-.38-.27-.8-.47z"/>
+        </svg>
+    </a>
 
-            <button type="submit" class="btn-primary">Entrar ></button>
-        </form>
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">
+            <a href="#" class="nav-logo" style="text-decoration: none;">
+                <div class="logo-icon"><span class="material-symbols-outlined" style="font-size: 16px;">accessible_forward</span></div>
+                Capa<span>Flex</span>
+            </a>
+        </div>
+        <p>© 2026 CapaFlex. Todos os direitos reservados.</p>
+        <div class="footer-links">
+            <a href="vitrine.html">Vitrine</a>
+            <a href="#">Instagram</a>
+            <a href="#">Suporte App</a>
+        </div>
+    </footer>
 
-        <form id="form-cadastro" class="form-content">
-            <h2>Crie sua conta</h2>
-            <p>Preencha os dados para se cadastrar.</p>
-
-            <label for="cad-nome">Nome completo</label>
-            <input type="text" id="cad-nome" placeholder="João Silva" required>
-
-            <label for="cad-email">E-mail</label>
-            <input type="email" id="cad-email" placeholder="seu@email.com" required>
-
-            <label for="cad-telefone">Telefone</label>
-            <input type="tel" id="cad-telefone" placeholder="(11) 99999-9999">
-
-            <label for="cad-senha">Senha</label>
-            <input type="password" id="cad-senha" placeholder="••••••••" required>
-
-            <label for="cad-confirmar">Confirmar senha</label>
-            <input type="password" id="cad-confirmar" placeholder="••••••••" required>
-
-            <button type="submit" class="btn-primary">Criar conta ></button>
-        </form>
-    </div>
-
-    <script src="app.js"></script>
+    <script src="landing.js"></script>
 </body>
 </html>

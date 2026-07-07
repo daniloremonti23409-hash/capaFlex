@@ -10,24 +10,22 @@
 <body>
     <header class="navbar">
         <div class="logo">
-            <span class="material-symbols-outlined" style="color: #38bdf8; margin-right: 8px;">accessible</span> Capaflex
+            <span class="material-symbols-outlined">accessible</span> Capaflex
         </div>
-        <div class="search-bar">
-            <input type="text" placeholder="Buscar modelos...">
-        </div>
-        <div class="user-actions">
-            <button id="btn-login-vitrine" class="btn-cart" onclick="window.location.href='index.html'" style="display: none;">
-                <span class="material-symbols-outlined" style="vertical-align: middle; font-size: 18px; margin-right: 5px;">login</span> Entrar / Cadastrar
+        
+       <div class="user-actions">
+            <button id="btn-login-vitrine" class="btn-cart" onclick="window.location.href='auth.html'" style="display: none;">
+                <span class="material-symbols-outlined" style="font-size: 18px;">login</span> Entrar / Cadastrar
             </button>
 
-            <span id="user-name" style="display: none; font-weight: 600; color: #cbd5e1;"></span>
+            <span id="user-name" style="display: none; font-weight: 600; color: #f8fafc;"></span>
             
             <button id="btn-meus-pedidos" class="btn-pedidos" onclick="window.location.href='meusPedidos.html'" style="display: none;">
-                <span class="material-symbols-outlined" style="vertical-align: middle; font-size: 18px; margin-right: 5px;">package_2</span> Meus Pedidos
+                <span class="material-symbols-outlined" style="font-size: 18px;">package_2</span> Meus Pedidos
             </button>
 
             <button id="btn-admin" class="btn-admin" onclick="window.location.href='admin.html'" style="display: none;">
-                <span class="material-symbols-outlined" style="vertical-align: middle; font-size: 18px; margin-right: 5px;">admin_panel_settings</span> Painel Admin
+                <span class="material-symbols-outlined" style="font-size: 18px;">admin_panel_settings</span> Painel Admin
             </button>
 
             <button id="btn-logout" class="btn-logout-icon" onclick="deslogarUsuario()" style="display: none;" title="Sair da Conta">
@@ -35,72 +33,74 @@
             </button>
 
             <button class="btn-cart" onclick="abrirCarrinho()">
-                <span class="material-symbols-outlined" style="vertical-align: middle; font-size: 18px; margin-right: 5px;">shopping_cart</span> Carrinho
+                <span class="material-symbols-outlined" style="font-size: 18px;">shopping_cart</span> Carrinho
             </button>
         </div>
     </header>
 
-    <main>
-        <section class="hero-section">
-            <p class="hero-subtitle">
-                <span class="material-symbols-outlined" style="vertical-align: middle; font-size: 16px; margin-right: 5px;">umbrella</span> Tecnologia + Conforto
-            </p>
-            <h1>Cadeiras de Rodas com Guarda-Chuva Integrado</h1>
-            <p>Proteção automática contra chuva e sol, com controle inteligente via aplicativo e bateria de longa duração.</p>
-            <div class="hero-tags">
-                <span><span class="material-symbols-outlined" style="vertical-align: middle; font-size: 16px; margin-right: 5px;">bolt</span> Elétrica</span>
-                <span><span class="material-symbols-outlined" style="vertical-align: middle; font-size: 16px; margin-right: 5px;">smartphone</span> Conectada</span>
-                <span><span class="material-symbols-outlined" style="vertical-align: middle; font-size: 16px; margin-right: 5px;">verified_user</span> Garantia 3 anos</span>
+    <section class="hero-section">
+        <div class="hero-subtitle">
+            <span class="material-symbols-outlined" style="font-size: 16px; margin-right: 5px; vertical-align: middle;">bolt</span>
+            Tecnologia + Conforto
+        </div>
+        <h1>Cadeiras de Rodas com Guarda-Chuva Integrado</h1>
+        <p>Proteção automática contra chuva e sol, com controle inteligente via aplicativo e bateria de longa duração para garantir sua total independência climática.</p>
+        <div class="hero-tags">
+            <span><span class="material-symbols-outlined" style="font-size: 14px; vertical-align: middle;">electric_car</span> Elétrica</span>
+            <span><span class="material-symbols-outlined" style="font-size: 14px; vertical-align: middle;">smartphone</span> Conectada</span>
+            <span><span class="material-symbols-outlined" style="font-size: 14px; vertical-align: middle;">verified</span> Garantia 3 anos</span>
+        </div>
+    </section>
+
+    <div style="display: flex; flex-direction: column; align-items: center; margin-top: -30px; position: relative; z-index: 10;">
+        <div class="search-bar" style="margin-bottom: 25px;">
+            <input type="text" id="input-busca" placeholder="Buscar modelos (Ex: Lite, Plus)..." autocomplete="off">
+        </div>
+
+        <div class="categories-bar" style="padding: 0;">
+            <button class="filter-btn active" data-categoria="">Todos os Modelos</button>
+            <button class="filter-btn" data-categoria="1">Premium</button>
+            <button class="filter-btn" data-categoria="2">Pediátrica</button>
+            <button class="filter-btn" data-categoria="3">Standard</button>
+        </div>
+    </div>
+
+    <main class="catalog" style="margin-top: 40px;">
+        <div class="results-count">Buscando produtos...</div>
+        <div class="product-grid">
             </div>
-        </section>
-
-        <nav class="categories-bar">
-            <button class="filter-btn active">Todos</button>
-            <button class="filter-btn">Elétrica Premium</button>
-            <button class="filter-btn">Standard</button>
-            <button class="filter-btn">Pediátrica</button>
-        </nav>
-
-        <section class="catalog">
-            <p class="results-count">Buscando produtos...</p>
-            <div class="product-grid" id="product-grid">
-                </div>
-        </section>
     </main>
 
-    <script src="vitrine.js?v=4"></script>
-
-    <div id="cart-sidebar" class="cart-sidebar">
+    <div class="cart-overlay" id="cart-overlay" onclick="fecharCarrinho()"></div>
+    <aside class="cart-sidebar" id="cart-sidebar">
         <div class="cart-header">
-            <h2><span class="material-symbols-outlined" style="vertical-align: middle; margin-right: 8px;">shopping_bag</span> Carrinho</h2>
-            <button class="close-cart" onclick="fecharCarrinho()">✕</button>
+            <h2><span class="material-symbols-outlined" style="vertical-align: middle; margin-right: 8px;">shopping_bag</span> Seu Carrinho</h2>
+            <button class="close-cart" onclick="fecharCarrinho()">
+                <span class="material-symbols-outlined">close</span>
+            </button>
         </div>
-        
         <div class="cart-items" id="cart-items">
-            <div class="empty-cart">
-                <p>Seu carrinho está vazio</p>
-            </div>
+            <div class="empty-cart"><p>Seu carrinho está vazio</p></div>
         </div>
-
         <div class="cart-footer">
             <div class="cart-summary">
                 <span>Subtotal</span>
                 <span id="cart-subtotal">R$ 0,00</span>
             </div>
             <div class="cart-summary">
-                <span>Frete</span>
+                <span>Frete Expresso</span>
                 <span style="color: #10b981;">Grátis</span>
             </div>
             <div class="cart-summary total">
                 <span>Total</span>
-                <span id="cart-total">R$ 0,00</span>
+                <span id="cart-total" style="color: #38bdf8;">R$ 0,00</span>
             </div>
             <button class="btn-checkout" onclick="finalizarCompra()">
-                <span class="material-symbols-outlined" style="vertical-align: middle; margin-right: 5px;">check_circle</span> Finalizar Compra
+                <span class="material-symbols-outlined" style="margin-right: 8px;">check_circle</span> Finalizar Compra
             </button>
         </div>
-    </div>
+    </aside>
 
-    <div id="cart-overlay" class="cart-overlay" onclick="fecharCarrinho()"></div>
+    <script src="vitrine.js"></script>
 </body>
 </html>
